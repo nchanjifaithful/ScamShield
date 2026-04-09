@@ -1,0 +1,5 @@
+{
+  "name": "ScamShield",
+  "description": "Adversarially hardened AI system designed to detect, analyze, and explain scams targeting vulnerable individuals.",
+  "requestFramePermissions": []
+}
