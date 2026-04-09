@@ -125,9 +125,11 @@ export default function App() {
               <Sparkles className="w-3 h-3 text-brand-secondary" />
               <span>AI-Powered Defense</span>
             </div>
-            <Button variant="ghost" size="sm" className="rounded-full text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-slate-900">
-              How it works
-            </Button>
+            <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.95 }}>
+              <Button variant="ghost" size="sm" className="btn-ghost rounded-full text-xs font-bold uppercase tracking-wider">
+                How it works
+              </Button>
+            </motion.div>
           </div>
         </div>
       </header>
@@ -168,26 +170,22 @@ export default function App() {
           <Tabs defaultValue="TEXT" onValueChange={(v) => setActiveTab(v as InputType)} className="w-full">
             <div className="flex justify-center mb-8">
               <TabsList className="h-14 p-1.5 bg-slate-200/50 backdrop-blur-md rounded-2xl border border-white/50">
-                <TabsTrigger value="TEXT" className="px-6 rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-brand-primary transition-all">
-                  <MessageSquare className="w-4 h-4 mr-2" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Text</span>
-                </TabsTrigger>
-                <TabsTrigger value="AUDIO" className="px-6 rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-brand-primary transition-all">
-                  <Phone className="w-4 h-4 mr-2" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Audio</span>
-                </TabsTrigger>
-                <TabsTrigger value="JOB" className="px-6 rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-brand-primary transition-all">
-                  <Briefcase className="w-4 h-4 mr-2" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Job</span>
-                </TabsTrigger>
-                <TabsTrigger value="URL" className="px-6 rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-brand-primary transition-all">
-                  <LinkIcon className="w-4 h-4 mr-2" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Link</span>
-                </TabsTrigger>
-                <TabsTrigger value="SCREENSHOT" className="px-6 rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-brand-primary transition-all">
-                  <Camera className="w-4 h-4 mr-2" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Image</span>
-                </TabsTrigger>
+                {[
+                  { value: 'TEXT', icon: MessageSquare, label: 'Text' },
+                  { value: 'AUDIO', icon: Phone, label: 'Audio' },
+                  { value: 'JOB', icon: Briefcase, label: 'Job' },
+                  { value: 'URL', icon: LinkIcon, label: 'Link' },
+                  { value: 'SCREENSHOT', icon: Camera, label: 'Image' }
+                ].map((tab) => (
+                  <TabsTrigger 
+                    key={tab.value}
+                    value={tab.value} 
+                    className="px-6 rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-lg data-[state=active]:text-brand-primary transition-all duration-300 ease-out"
+                  >
+                    <tab.icon className="w-4 h-4 mr-2" />
+                    <span className="text-xs font-bold uppercase tracking-wider">{tab.label}</span>
+                  </TabsTrigger>
+                ))}
               </TabsList>
             </div>
 
@@ -218,9 +216,11 @@ export default function App() {
                       onChange={handleFileChange}
                     />
                     <label htmlFor="file-upload">
-                      <Button variant="outline" className="rounded-xl border-2 border-slate-200 hover:border-brand-primary hover:text-brand-primary h-12 px-8 font-bold cursor-pointer" asChild>
-                        <span>Select {activeTab === 'AUDIO' ? 'Audio' : 'Image'} File</span>
-                      </Button>
+                      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                        <Button variant="outline" className="btn-secondary rounded-xl h-12 px-8 font-bold cursor-pointer">
+                          <span>Select {activeTab === 'AUDIO' ? 'Audio' : 'Image'} File</span>
+                        </Button>
+                      </motion.div>
                     </label>
                     <div className="mt-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">
                       <AlertCircle className="w-3 h-3" />
@@ -237,9 +237,11 @@ export default function App() {
                         <p className="font-bold text-slate-900 truncate">{attachedFile.name}</p>
                         <p className="text-xs text-slate-500">{(attachedFile.size / (1024 * 1024)).toFixed(2)} MB • Ready for Audit</p>
                       </div>
-                      <Button variant="ghost" size="icon" onClick={removeFile} className="text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg">
-                        <AlertCircle className="w-5 h-5" />
-                      </Button>
+                      <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                        <Button variant="ghost" size="icon" onClick={removeFile} className="text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg">
+                          <AlertCircle className="w-5 h-5" />
+                        </Button>
+                      </motion.div>
                     </div>
                     {activeTab === 'SCREENSHOT' && attachedFile.type.startsWith('image/') && (
                       <div className="mt-4 w-32 h-32 rounded-xl overflow-hidden border border-slate-200 shadow-sm">
@@ -269,20 +271,22 @@ export default function App() {
                       <span className="text-xs font-bold text-slate-600">7-Layer Adversarial Audit</span>
                     </div>
                   </div>
-                  <Button 
-                    onClick={handleAnalyze} 
-                    disabled={isAnalyzing || (!content.trim() && !attachedFile)}
-                    className="bg-slate-900 text-white hover:bg-brand-primary px-10 h-14 rounded-2xl font-display font-bold text-lg shadow-xl shadow-slate-900/20 transition-all active:scale-95"
-                  >
-                    {isAnalyzing ? (
-                      <Loader2 className="w-6 h-6 animate-spin" />
-                    ) : (
-                      <>
-                        <Search className="w-5 h-5 mr-3" />
-                        Run Security Audit
-                      </>
-                    )}
-                  </Button>
+                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                    <Button 
+                      onClick={handleAnalyze} 
+                      disabled={isAnalyzing || (!content.trim() && !attachedFile)}
+                      className="btn-primary px-10 h-14 rounded-2xl font-display font-bold text-lg"
+                    >
+                      {isAnalyzing ? (
+                        <Loader2 className="w-6 h-6 animate-spin" />
+                      ) : (
+                        <>
+                          <Search className="w-5 h-5 mr-3" />
+                          Run Security Audit
+                        </>
+                      )}
+                    </Button>
+                  </motion.div>
                 </div>
               </Card>
             </div>
